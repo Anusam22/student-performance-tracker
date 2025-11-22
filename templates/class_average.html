@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Class Average {% if subject %}— {{ subject }}{% endif %}</h2>
+{% if avg %}
+<p><strong>{{ '%.2f' % avg }}</strong></p>
+{% else %}
+<p>No records found.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Topper — {{ subject }}</h2>
+{% if topper %}
+<p><strong>{{ topper.student.name }}</strong> (Roll {{ topper.student.roll_number }}) — {{ topper.score }}</p>
+{% else %}
+<p>No topper found.</p>
+{% endif %}
+{% endblock %}

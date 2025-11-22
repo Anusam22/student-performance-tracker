@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Add / Update Grade</h2>
+<form method="post">
+<div class="mb-3">
+<label class="form-label">Student (by roll number)</label>
+<select name="roll_number" class="form-select" required>
+{% for s in students %}
+<option value="{{ s.roll_number }}">{{ s.roll_number }} - {{ s.name }}</option>
+{% endfor %}
+</select>
+</div>
+<div class="mb-3">
+<label class="form-label">Subject</label>
+<input name="subject" class="form-control" required>
+</div>
+<div class="mb-3">
+<label class="form-label">Score (0-100)</label>
+<input name="score" class="form-control" required>
+</div>
+<button class="btn btn-primary">Save Grade</button>
+</form>
+{% endblock %}

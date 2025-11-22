@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ student.name }} (Roll: {{ student.roll_number }})</h2>
+{% if student.grades %}
+<table class="table">
+  <thead><tr><th>Subject</th><th>Score</th></tr></thead>
+  {% for g in student.grades %}
+  <tr><td>{{ g.subject }}</td><td>{{ g.score }}</td></tr>
+  {% endfor %}
+</table>
+<p><strong>Average:</strong> {{ '%.2f' % student.average() }}</p>
+{% else %}
+<p>No grades yet</p>
+{% endif %}
+{% endblock %}

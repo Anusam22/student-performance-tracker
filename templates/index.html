@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Student List</h2>
+{% if students %}
+<table class="table table-striped">
+  <thead><tr><th>Roll</th><th>Name</th><th>Average</th><th>Action</th></tr></thead>
+  <tbody>
+  {% for s in students %}
+  <tr>
+    <td>{{ s.roll_number }}</td>
+    <td>{{ s.name }}</td>
+    <td>{% if s.average() %}{{ '%.2f' % s.average() }}{% else %}-{% endif %}</td>
+    <td><a class="btn btn-outline-primary btn-sm" href="{{ url_for('student_detail', roll=s.roll_number) }}">View</a></td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>No students added yet</p>
+{% endif %}
+<hr>
+<form method="get" action="{{ url_for('class_average') }}">
+  <input name="subject" class="form-control" placeholder="Subject (optional)">
+  <button class="btn btn-secondary mt-2">Class Average</button>
+</form>
+<br>
+<form method="get" action="{{ url_for('subject_topper') }}">
+  <input name="subject" class="form-control" placeholder="Subject">
+  <button class="btn btn-secondary mt-2">Find Topper</button>
+</form>
+{% endblock %}
