@@ -1,0 +1,22 @@
+# 🎓 Student Performance Tracker (Flask Web App)
+
+The Student Performance Tracker is a web-based application that allows teachers to store, manage, and analyze student academic information efficiently.
+
+## 🚀 Features
+- Add and manage student profiles
+- Add and update subject-wise grades
+- View full performance report per student
+- Calculate average marks automatically
+- Identify subject-wise toppers (optional)
+- Calculate class average (optional)
+
+## 🛠 Tech Stack
+- Python
+- Flask
+- SQLite
+- HTML + Jinja Templates
+
+## ▶ Run Locally
+```bash
+pip install -r requirements.txt
+python app.py
